@@ -159,10 +159,8 @@ h1 em { color: var(--yellow); font-style: normal; }
 .brand { color: #2071b8; }
 .clients { background: white; border-bottom: 1px solid var(--line); padding-block: 2.5rem; }
 .clients h2 { font-size: 2rem; margin: 0 0 1rem; }
-.carousel-button { border: 1px solid var(--line); border-radius: 2rem; background: white; padding: .55rem 1rem; font: inherit; font-size: .82rem; cursor: pointer; float: right; }
 .logo-window { clear: both; overflow: hidden; }
 .logo-belt { display: flex; width: max-content; animation: circulate 46s linear infinite; }
-.logo-window:hover .logo-belt,.logo-window.paused .logo-belt { animation-play-state: paused; }
 .logo-belt .logo-grid { display: flex; gap: 0; }
 .logo-belt li { border: none; border-radius: 0; width: clamp(116px,13vw,176px); }
 .logo-belt img { max-width: 132px; max-height: 56px; }
@@ -180,7 +178,7 @@ h1 em { color: var(--yellow); font-style: normal; }
 .coaching { background: #f5f5f2; }
 .training-photo { width: 100%; aspect-ratio: 1.8; object-fit: cover; filter: grayscale(1); }
 .program-menu a { display: block; position: relative; border-top: 1px solid #bac0c3; padding: 1.35rem 2rem 1.35rem 0; text-decoration: none; }
-.program-menu a::after { content: "↗"; position: absolute; right: 0; top: 1.2rem; color: #2071b8; font-size: 1.45rem; }
+.program-menu a::after { content: "â†—"; position: absolute; right: 0; top: 1.2rem; color: #2071b8; font-size: 1.45rem; }
 .program-menu a:hover h3 { color: #2071b8; }
 .program-menu p { margin-top: .45rem; }
 .teams { background: var(--yellow); }
