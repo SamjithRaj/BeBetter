@@ -1,132 +1,70 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>bebetter - Individual or Corporation</title>
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-
-    <style>
-        :root {
-            --primary-bg-color: #0a2540; /* Original Deep Blue for overall background */
-            --logo-blue: #2C6A97; /* Blue from "BeBetter" text in logo */
-            --logo-gold: #FDCB01; /* Gold from lightbulb in logo */
-            --white-text: #ffffff; /* White for text on dark backgrounds */
-            --card-bg-light: rgba(255, 255, 255, 0.08); /* Slightly lighter card background */
-            --card-border-light: rgba(255, 255, 255, 0.3); /* Slightly brighter card border */
-        }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            margin: 0;
-            background-color: var(--primary-bg-color); /* Main background */
-            color: var(--white-text); /* White text by default */
-            display: flex;
-            flex-direction: column; /* <-- THIS IS THE FIX */
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            text-align: center;
-        }
-        .container {
-            width: 90%;
-            max-width: 900px;
-            margin: auto;
-        }
-        .logo {
-            max-width: 250px; /* Increased logo size for prominence */
-            height: auto;
-            margin-bottom: 40px;
-        }
-        h1 {
-            font-size: 2.5em;
-            margin-bottom: 40px;
-            font-weight: 600;
-            color: var(--logo-gold); /* Using gold for the main question */
-        }
-        .choice-container {
-            display: flex;
-            justify-content: center;
-            gap: 40px;
-            flex-wrap: wrap;
-        }
-        .choice-card {
-            background-color: var(--card-bg-light); /* Darker blue with opacity */
-            border: 1px solid var(--card-border-light); /* Lighter border */
-            border-radius: 10px;
-            padding: 40px;
-            text-decoration: none;
-            color: var(--white-text);
-            flex-basis: 300px;
-            transition: transform 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        .choice-card:hover {
-            transform: translateY(-10px);
-            background-color: rgba(255, 255, 255, 0.15); /* Slightly more prominent hover */
-            border-color: var(--logo-gold); /* Gold border on hover */
-        }
-        .choice-card h2 {
-            font-size: 1.8em;
-            margin-top: 20px;
-            color: var(--logo-blue); /* Using the logo blue for card titles */
-        }
-        .choice-card .icon {
-            font-size: 3em;
-            color: var(--logo-gold); /* Using gold for icons */
-            margin-bottom: 10px;
-        }
-        
-        .footer { 
-            color: #aaa; 
-            text-align: center; 
-            padding: 40px 0 20px 0; 
-            font-size: 0.9em; 
-            width: 100%;
-        }
-        .footer a { 
-            color: var(--logo-gold); 
-            text-decoration: none;
-        }
-        .footer a:hover {
-            text-decoration: underline;
-        }
-        
-        @media (max-width: 768px) {
-            h1 { font-size: 2em; }
-            .logo { max-width: 150px; }
-            .choice-card { padding: 30px; }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="BeBetter makes movement part of everyday life through personal coaching, workplace wellness and team events.">
+<title>BeBetter — Move better. Together.</title>
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
 </head>
-<body>
-    <div class="container">
-        <div data-aos="fade-down">
-            <img src="logo.png" alt="BeBetter Ideas Logo" class="logo">
-            <h1>How will you BeBetter?</h1>
-        </div>
-        <div class="choice-container">
-            <a href="individual.html" class="choice-card" data-aos="fade-up" data-aos-delay="200">
-                <i class="fas fa-user icon"></i> <h2>For Myself</h2>
-                <p>Seeking to maximize my potential and well-being</p>
-            </a>
-            <a href="corporate.html" class="choice-card" data-aos="fade-up" data-aos-delay="400">
-                <i class="fas fa-building icon"></i> <h2>For My Team</h2>
-                <p>Seeking to enhance wellness and performance across my organization.</p>
-            </a>
-        </div>
+<body class="home">
+<a href="#main" class="skip">Skip to content</a>
+<header class="header"><div class="nav-shell">
+  <a href="index.html" class="brand" aria-label="BeBetter home"><img class="brand-icon" src="assets/bebetter-mark.png" alt="" width="34" height="34">BeBetter</a>
+  <nav aria-label="Main navigation">
+    <a href="individual.html">For myself</a> <a href="corporate.html">For my team</a>
+    <a href="mailto:nira@bebetter.run" class="nav-contact">Contact ↗</a>
+  </nav>
+</div></header>
+<main id="main">
+<section class="home-hero">
+  <img class="hero-image" src="assets/run.jpg" alt="" fetchpriority="high">
+  <div class="hero-inner">
+    <p class="eyebrow">Coaching · Workplace wellness · Events</p>
+    <h1>Move better.<br><em>Together.</em></h1>
+    <p class="hero-copy">Build habits that stick, find your stride, and bring your people with you.</p>
+    <div class="actions">
+      <a class="cta-button" href="corporate.html">Explore team wellness <span aria-hidden="true">↗</span></a>
+      <a class="cta-button secondary" href="individual.html">Find personal coaching <span aria-hidden="true">↗</span></a>
     </div>
-    
-    <footer class="footer">
-        <p>&copy; 2025 bebetter.run - All Rights Reserved. | <a href="Privacy policy for bebetter.run.txt">Privacy Policy</a></p>
-    </footer>
-    
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>
-        AOS.init({ duration: 800, once: true });
-    </script>
+  </div>
+</section>
+<section class="section clients" aria-labelledby="clients-title">
+  <div class="container" data-reveal>
+    <p class="eyebrow">Our clients</p>
+    <h2 id="clients-title">Organizations we've worked with.</h2>
+    <ul class="logo-grid" role="list">
+      <li><img src="assets/nmdc.png" alt="NMDC" loading="lazy"></li>
+      <li><img src="assets/indian-railways.png" alt="Indian Railways" loading="lazy"></li>
+      <li><img src="assets/hyderabad-city-police.png" alt="Hyderabad City Police" loading="lazy"></li>
+      <li><img src="assets/hyderabad-traffic-police.png" alt="Hyderabad Traffic Police" loading="lazy"></li>
+      <li><img src="assets/adp.png" alt="ADP" loading="lazy"></li>
+      <li><img src="assets/microsoft.png" alt="Microsoft" loading="lazy"></li>
+      <li><img src="assets/deloitte.png" alt="Deloitte" loading="lazy"></li>
+      <li><img src="assets/innova-solutions.png" alt="Innova Solutions" loading="lazy"></li>
+      <li><img src="assets/freedom-healthy-cooking-oils.png" alt="Freedom Healthy Cooking Oils" loading="lazy"></li>
+      <li><img src="assets/technogen.png" alt="Technogen" loading="lazy"></li>
+      <li><img src="assets/grace-cancer-foundation.png" alt="Grace Cancer Foundation" loading="lazy"></li>
+      <li><img src="assets/genesis-fertility.png" alt="Genesis Fertility" loading="lazy"></li>
+      <li><img src="assets/opentext.svg" alt="OpenText" loading="lazy"></li>
+      <li><img src="assets/soulax.svg" alt="Soulax" loading="lazy"></li>
+    </ul>
+  </div>
+</section>
+<section class="section pathways" id="programs">
+  <div class="container">
+    <h2>Find your way to BeBetter.</h2>
+    <div class="path-grid">
+      <a href="individual.html" class="path"><span aria-hidden="true">↗</span><h3>For myself</h3><p>Personal coaching, fitness challenges, and online classes that fit your life.</p></a>
+      <a href="corporate.html" class="path"><span aria-hidden="true">↗</span><h3>For my team</h3><p>Workplace wellness programs, team sports, and events that get people moving together.</p></a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer"><div class="container">
+  <span>© BeBetter</span>
+  <a href="Privacy%20policy%20for%20bebetter.run.txt">Privacy policy</a>
+</div></footer>
 </body>
 </html>

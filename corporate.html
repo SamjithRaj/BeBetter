@@ -4,158 +4,85 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BeBetter - For My Team</title>
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <style>
-        :root {
-            --primary-color: #0a2540; /* Deep Blue */
-            --secondary-color: #ffffff; /* White */
-            --accent-color: #2C6A97; /* Logo Blue */
-            --logo-gold: #FDCB01; /* Logo Gold */
-            --text-color: #333;
-            --light-gray: #f7f7f7;
-        }
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 0; padding: 0; line-height: 1.6; color: var(--text-color); }
-        .container { width: 90%; max-width: 1100px; margin: auto; padding: 60px 20px; }
-        .header { position: absolute; top: 0; left: 0; width: 100%; padding: 20px 0; z-index: 10; }
-        .header .container { display: flex; justify-content: space-between; align-items: center; padding: 0 20px; }
-        .logo { max-width: 150px; }
-        .hero {
-            background: linear-gradient(rgba(44, 106, 151, 0.8), rgba(44, 106, 151, 0.8)), url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=2071&auto=format&fit=crop');
-            background-size: cover;
-            background-position: center;
-            color: var(--secondary-color);
-            min-height: 60vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 100px 20px;
-        }
-        .hero h1 { font-size: 3.5em; margin: 0 0 10px 0; color: var(--logo-gold); }
-        .hero p { font-size: 1.2em; max-width: 600px; margin-bottom: 30px; }
-        .cta-button { background-color: var(--logo-gold); color: var(--primary-color); padding: 15px 30px; text-decoration: none; border-radius: 5px; font-weight: bold; transition: background-color 0.3s ease; }
-        .cta-button:hover { background-color: #e0b800; }
-        .section { padding: 80px 0; text-align: center; }
-        .section-light { background-color: var(--light-gray); }
-        .section h2 { font-size: 2.5em; margin-bottom: 50px; }
-        .pillars-grid, .offerings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; }
-        .card { background-color: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 4px_15px rgba(0,0,0,0.1); transition: transform 0.3s ease; }
-        .card:hover { transform: translateY(-10px); }
-        .card h3 { color: var(--accent-color); font-size: 1.5em; }
-        .card .icon { font-size: 2.5em; color: var(--logo-gold); margin-bottom: 15px; }
-        .timeline { display: flex; justify-content: space-between; position: relative; max-width: 800px; margin: auto; }
-        .timeline::after { content: ''; position: absolute; width: 100%; top: 25px; left: 0; height: 4px; background: var(--accent-color); }
-        .timeline-step { text-align: center; width: 25%; z-index: 1; }
-        .timeline-icon { background: var(--logo-gold); color: white; border-radius: 50%; width: 50px; height: 50px; line-height: 50px; margin: 0 auto 10px; font-size: 1.5em; }
-        
-        /* New Styles for Success Story Cards */
-        .success-stories-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            text-align: left;
-        }
-        .story-card {
-            background: #fff;
-            border-radius: 8px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-            overflow: hidden;
-            transition: transform 0.3s ease;
-        }
-        .story-card:hover {
-            transform: translateY(-10px);
-        }
-        .story-thumbnail {
-            position: relative;
-            height: 200px;
-            background-size: cover;
-            background-position: center;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-        .story-thumbnail a {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-        }
-        .story-thumbnail .play-icon {
-            font-size: 4em;
-            color: rgba(255, 255, 255, 0.8);
-            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
-        }
-        .story-content {
-            padding: 25px;
-        }
-        .story-content h4 {
-            margin-top: 0;
-            font-size: 1.4em;
-            color: var(--primary-color);
-        }
-        .story-content p {
-            font-size: 1em;
-            color: #555;
-        }
-
-        .footer { background-color: #222; color: #aaa; text-align: center; padding: 20px 0; }
-        .footer a { color: var(--logo-gold); text-decoration: none; }
-        .footer a:hover { text-decoration: underline; }
-        
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 2.5em; }
-            .timeline { flex-direction: column; }
-            .timeline::after { display: none; }
-            .timeline-step { margin-bottom: 20px; width: 100%; }
-        }
-    </style>
+    <link rel="stylesheet" href="site.css">
+    <script defer src="site.js"></script>
      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
 <body>
 
-    <header class="header"><div class="container"><a href="index.html"><img src="logo.png" alt="BeBetter Logo" class="logo"></a></div></header>
+    <a href="#main" class="skip">Skip to content</a>
+<header class="header"><div class="nav-shell">
+  <a href="index.html" class="brand" aria-label="BeBetter home"><img class="brand-icon" src="assets/bebetter-mark.png" alt="" width="34" height="34">BeBetter</a>
+  <nav aria-label="Main navigation">
+    <a href="individual.html">For myself</a> <a href="corporate.html" aria-current="page">For my team</a>
+    <a href="mailto:nira@bebetter.run" class="nav-contact">Contact ↗</a>
+  </nav>
+</div></header>
 
-    <main>
+    <main id="main">
         <section class="hero">
-            <h1 data-aos="fade-down">Elevate Your Team.</h1>
-            <p data-aos="fade-up" data-aos-delay="200">Invest in your most valuable asset — your people.<br>BeBetter corporate wellness programs enhance health, teamwork, and leadership energy across your organization.</p>
-            <a href="mailto:nira@bebetter.run" class="cta-button" data-aos="fade-up" data-aos-delay="400">Request a Proposal</a>
+          <img class="hero-image" src="assets/team.jpg" alt="" fetchpriority="high">
+          <div class="hero-inner"><p class="eyebrow">Workplace wellness</p>
+            <h1>Elevate Your Team.</h1>
+            <p>Invest in your most valuable asset — your people.<br>BeBetter corporate wellness programs enhance health, teamwork, and leadership energy across your organization.</p>
+            <a href="mailto:nira@bebetter.run" class="cta-button">Request a Proposal</a>
+        </div>
         </section>
+<section class="section clients" aria-labelledby="clients-title">
+  <div class="container" data-reveal>
+    <p class="eyebrow">Our clients</p>
+    <h2 id="clients-title">Organizations we've worked with.</h2>
+    <ul class="logo-grid" role="list">
+      <li><img src="assets/nmdc.png" alt="NMDC" loading="lazy"></li>
+      <li><img src="assets/indian-railways.png" alt="Indian Railways" loading="lazy"></li>
+      <li><img src="assets/hyderabad-city-police.png" alt="Hyderabad City Police" loading="lazy"></li>
+      <li><img src="assets/hyderabad-traffic-police.png" alt="Hyderabad Traffic Police" loading="lazy"></li>
+      <li><img src="assets/adp.png" alt="ADP" loading="lazy"></li>
+      <li><img src="assets/microsoft.png" alt="Microsoft" loading="lazy"></li>
+      <li><img src="assets/deloitte.png" alt="Deloitte" loading="lazy"></li>
+      <li><img src="assets/innova-solutions.png" alt="Innova Solutions" loading="lazy"></li>
+      <li><img src="assets/freedom-healthy-cooking-oils.png" alt="Freedom Healthy Cooking Oils" loading="lazy"></li>
+      <li><img src="assets/technogen.png" alt="Technogen" loading="lazy"></li>
+      <li><img src="assets/grace-cancer-foundation.png" alt="Grace Cancer Foundation" loading="lazy"></li>
+      <li><img src="assets/genesis-fertility.png" alt="Genesis Fertility" loading="lazy"></li>
+      <li><img src="assets/opentext.svg" alt="OpenText" loading="lazy"></li>
+      <li><img src="assets/soulax.svg" alt="Soulax" loading="lazy"></li>
+    </ul>
+  </div>
+</section>
 
         <section class="section section-light">
-            <div class="container">
-                <h2 data-aos="fade-up">Healthy employees = high-performing teams.</h2>
-                <div class="pillars-grid">
-                    <div class="card" data-aos="fade-up" data-aos-delay="100"><div class="icon">💡</div><h3>Productivity</h3><p>Better energy = better results.</p></div>
-                    <div class="card" data-aos="fade-up" data-aos-delay="200"><div class="icon">💬</div><h3>Engagement</h3><p>Teams that move together stay connected.</p></div>
-                    <div class="card" data-aos="fade-up" data-aos-delay="300"><div class="icon">❤️</div><h3>Resilience</h3><p>Wellness builds mental strength and reduces burnout.</p></div>
+            <div class="container" data-reveal>
+                <h2>Healthy employees = high-performing teams.</h2>
+                <div class="card-grid">
+                    <div class="card"><div class="icon">💡</div><h3>Productivity</h3><p>Better energy = better results.</p></div>
+                    <div class="card"><div class="icon">💬</div><h3>Engagement</h3><p>Teams that move together stay connected.</p></div>
+                    <div class="card"><div class="icon">❤️</div><h3>Resilience</h3><p>Wellness builds mental strength and reduces burnout.</p></div>
                 </div>
             </div>
         </section>
 
         <section id="offerings" class="section">
-            <div class="container">
-                <h2 data-aos="fade-up">Our Core Offerings</h2>
+            <div class="container" data-reveal>
+                <h2>Our Core Offerings</h2>
                 <div class="offerings-grid">
-                    <div class="card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card">
                         <div class="icon">🏋️</div><h3>Corporate Wellness Programs</h3>
                         <p><em>“Customized programs that fit your people.”</em> From on-site or online fitness sessions to nutrition and stress management — we help you create a culture of health.<br><strong>Fitness Sessions | Nutrition Plans | Webinars</strong></p>
                     </div>
-                    <div class="card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card">
                         <div class="icon">⚽</div><h3>Team Sports & Events</h3>
                         <p><em>“Play hard. Bond harder.”</em> We organize everything from 5K runs to corporate tournaments and family sports carnivals.<br><strong>Walkathons | Marathons | Corporate Leagues</strong></p>
                     </div>
-                    <div class="card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card">
                         <div class="icon">🧘</div><h3>Workshops & Wellbeing Sessions</h3>
                         <p><em>“Health meets leadership.”</em> Mindfulness, resilience, sleep, and work-life balance workshops designed for modern professionals.<br><strong>Mindfulness | Stress Management | Energy at Work</strong></p>
                     </div>
-                    <div class="card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="card">
                         <div class="icon">🎯</div><h3>Wellness Challenges & Campaigns</h3>
                         <p><em>“Gamified engagement that sticks.”</em> Fun 4-week challenges that promote hydration, movement, and teamwork — complete with leaderboards and rewards.<br><strong>28-Day Move Challenge | Step-a-thon</strong></p>
                     </div>
-                     <div class="card" data-aos="fade-up" data-aos-delay="500">
+                     <div class="card">
                         <div class="icon">📊</div><h3>Analytics & Impact Reports</h3>
                         <p><em>“Measure what matters.”</em> Quarterly participation data, progress dashboards, and ROI summaries for management review.<br><strong>Assessment Reports | Dashboards | Employee Feedback</strong></p>
                     </div>
@@ -164,19 +91,19 @@
         </section>
 
         <section class="section section-light">
-            <div class="container">
-                 <h2 data-aos="fade-up">How We Work</h2>
-                 <div class="timeline" data-aos="fade-up">
-                    <div class="timeline-step">
+            <div class="container" data-reveal>
+                 <h2>How We Work</h2>
+                 <div class="timeline">
+                    <div class="timeline-item">
                         <div class="timeline-icon">1</div><h4>Discover</h4><p>We study your organization’s needs.</p>
                     </div>
-                     <div class="timeline-step">
+                     <div class="timeline-item">
                         <div class="timeline-icon">2</div><h4>Design</h4><p>We create a tailored wellness plan.</p>
                     </div>
-                     <div class="timeline-step">
+                     <div class="timeline-item">
                         <div class="timeline-icon">3</div><h4>Deliver</h4><p>Our expert trainers execute it on-site or online.</p>
                     </div>
-                     <div class="timeline-step">
+                     <div class="timeline-item">
                         <div class="timeline-icon">4</div><h4>Measure</h4><p>You get tangible metrics and success stories.</p>
                     </div>
                  </div>
@@ -184,12 +111,12 @@
         </section>
 
         <section id="success" class="section">
-            <div class="container">
-                <h2 data-aos="fade-up">Empowering organizations to BeBetter.</h2>
-                <div class="success-stories-grid">
-                    <div class="story-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="container" data-reveal>
+                <h2>Empowering organizations to BeBetter.</h2>
+                <div class="stories-grid">
+                    <div class="story-card">
                         <div class="story-thumbnail" style="background-image: url('https://i.ytimg.com/vi/X305tN0IQrQ/maxresdefault.jpg');">
-                            <a href="https://youtu.be/X305tN0IQrQ" target="_blank" aria-label="Play Video">
+                            <a href="https://youtu.be/X305tN0IQrQ" target="_blank" rel="noopener" aria-label="Play Video">
                                 <div class="play-icon"><i class="fas fa-play-circle"></i></div>
                             </a>
                         </div>
@@ -198,7 +125,7 @@
                             <p>An inspiring city-wide event with <strong>5000+ participants</strong>, encouraging fitness and community action among citizens and police personnel.</p>
                         </div>
                     </div>
-                    <div class="story-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="story-card">
                         <div class="story-thumbnail" style="background-image: url('https://images.unsplash.com/photo-1573496773905-f5b17e76b254?q=80&w=2070&auto=format&fit=crop');">
                         </div>
                         <div class="story-content">
@@ -206,9 +133,9 @@
                             <p>A comprehensive 4-week workplace fitness drive resulted in <strong>60% employee participation</strong> and a measurable boost in team morale and energy levels.</p>
                         </div>
                     </div>
-                    <div class="story-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="story-card">
                          <div class="story-thumbnail" style="background-image: url('https://i.ytimg.com/vi/kXED_QTqJ-A/maxresdefault.jpg');">
-                            <a href="https://youtube.com/shorts/kXED_QTqJ-A?si=iT7_re1fDhjFYBtP" target="_blank" aria-label="Play Video">
+                            <a href="https://youtube.com/shorts/kXED_QTqJ-A?si=iT7_re1fDhjFYBtP" target="_blank" rel="noopener" aria-label="Play Video">
                                 <div class="play-icon"><i class="fas fa-play-circle"></i></div>
                             </a>
                         </div>
@@ -222,19 +149,20 @@
         </section>
 
         <section id="contact" class="section section-light">
-            <div class="container">
-                <h2 data-aos="fade-up">Let’s design your corporate wellness roadmap.</h2>
-                <p data-aos="fade-up" data-aos-delay="100">Empower your teams to move, connect, and thrive — with measurable impact.</p>
-                <a href="mailto:nira@bebetter.run" class="cta-button" data-aos="fade-up" data-aos-delay="200">Request a Proposal</a>
+            <div class="container" data-reveal>
+                <h2>Let’s design your corporate wellness roadmap.</h2>
+                <p>Empower your teams to move, connect, and thrive — with measurable impact.</p>
+                <a href="mailto:nira@bebetter.run" class="cta-button">Request a Proposal</a>
             </div>
         </section>
     </main>
 
-    <footer class="footer">
-        <p>&copy; 2025 bebetter.run - All Rights Reserved. | <a href="Privacy policy for bebetter.run.txt">Privacy Policy</a></p>
-    </footer>
+    <footer class="footer"><div class="container">
+  <span>© BeBetter</span>
+  <a href="Privacy%20policy%20for%20bebetter.run.txt">Privacy policy</a>
+</div></footer>
 
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>AOS.init({ duration: 800, once: true });</script>
+
+
 </body>
 </html>

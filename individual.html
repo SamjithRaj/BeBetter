@@ -4,171 +4,46 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BeBetter - For Myself</title>
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <style>
-        :root {
-            --primary-color: #0a2540; /* Deep Blue */
-            --secondary-color: #ffffff; /* White */
-            --accent-color: #2C6A97; /* Logo Blue */
-            --logo-gold: #FDCB01; /* Logo Gold */
-            --text-color: #333;
-            --light-gray: #f9fafb; /* Cooler gray */
-        }
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 0; padding: 0; line-height: 1.6; color: var(--text-color); background-color: var(--secondary-color); }
-        .container { width: 90%; max-width: 1100px; margin: auto; padding: 60px 20px; }
-        .header { position: absolute; top: 0; left: 0; width: 100%; padding: 20px 0; z-index: 10; }
-        .header .container { display: flex; justify-content: space-between; align-items: center; padding: 0 20px; }
-        .logo { max-width: 150px; }
-        .hero {
-            background: linear-gradient(rgba(10, 37, 64, 0.8), rgba(10, 37, 64, 0.8)), url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=2070&auto=format&fit=crop') no-repeat center center;
-            background-size: cover;
-            color: var(--secondary-color);
-            height: 90vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 0 20px;
-        }
-        .hero h1 { font-size: 3.8em; margin: 0 0 10px 0; color: var(--logo-gold); font-weight: 700; }
-        .hero p { font-size: 1.2em; max-width: 600px; margin-bottom: 30px; }
-        .cta-button {
-            background-color: var(--accent-color);
-            color: var(--secondary-color);
-            padding: 15px 35px;
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: bold;
-            transition: all 0.3s ease;
-            white-space: nowrap;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            display: inline-block;
-        }
-        .cta-button:hover {
-            background-color: #255a80;
-            transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
-        }
-        
-        /* New helper class for button grouping */
-        .cta-group {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .section { text-align: center; padding: 80px 0; }
-        .section-light { background-color: var(--light-gray); }
-        .section h2 { font-size: 2.8em; margin-bottom: 50px; font-weight: 600; }
-        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; }
-        .card { background-color: var(--secondary-color); padding: 30px; border-radius: 12px; box-shadow: 0 5px 25px rgba(0,0,0,0.08); transition: transform 0.3s ease, box-shadow 0.3s ease; text-align: center; }
-        .card:hover { transform: translateY(-10px); box-shadow: 0 10px 35px rgba(0,0,0,0.1); }
-        .card h3 { font-size: 1.5em; color: var(--accent-color); margin-top: 0; }
-        .card .icon {
-            font-size: 2em;
-            color: var(--accent-color);
-            background-color: #eef4f8;
-            border-radius: 50%;
-            width: 60px;
-            height: 60px;
-            line-height: 60px;
-            margin: 0 auto 20px;
-        }
-        
-        .program-list {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 25px;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-        .program-card {
-            background: #fff;
-            border-radius: 12px;
-            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
-            padding: 25px;
-            display: flex;
-            align-items: center;
-            text-align: left;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        .program-card:hover {
-            transform: scale(1.03);
-            box-shadow: 0 10px 35px rgba(0,0,0,0.1);
-        }
-        .program-card .icon {
-            font-size: 1.8em;
-            color: var(--accent-color);
-            background-color: #eef4f8;
-            border-radius: 50%;
-            min-width: 60px;
-            height: 60px;
-            display: grid;
-            place-items: center;
-            margin-right: 25px;
-        }
-        .program-card .content {
-            flex-grow: 1;
-        }
-        .program-card h3 {
-            margin: 0 0 5px 0;
-            color: var(--primary-color);
-        }
-        .program-card p {
-            margin: 0;
-            line-height: 1.5;
-        }
-        .program-card .cta {
-            margin-left: 25px;
-        }
-
-        .testimonial-section { background-color: var(--primary-color); color: var(--secondary-color); }
-        .testimonial-section h2 { color: var(--logo-gold); }
-        .testimonial-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; max-width: 900px; margin: 0 auto; }
-        .testimonial blockquote { border: none; font-size: 1.2em; font-style: italic; margin: 0 0 15px 0; }
-        .testimonial cite { font-weight: bold; color: var(--logo-gold); }
-        .footer { background-color: #222; color: #aaa; text-align: center; padding: 20px 0; }
-        .footer a { color: var(--logo-gold); text-decoration: none; }
-        .footer a:hover { text-decoration: underline; }
-
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 2.5em; }
-            .grid-3, .testimonial-grid { grid-template-columns: 1fr; }
-            .program-card { flex-direction: column; text-align: center; }
-            .program-card .icon { margin-right: 0; margin-bottom: 20px; }
-            .program-card .cta { margin-left: 0; margin-top: 20px; }
-            .cta-group { justify-content: center; } /* Center buttons on mobile */
-        }
-    </style>
+    <link rel="stylesheet" href="site.css">
+    <script defer src="site.js"></script>
 </head>
 <body>
 
-    <header class="header"><div class="container"><a href="index.html"><img src="logo.png" alt="BeBetter Logo" class="logo"></a></div></header>
+    <a href="#main" class="skip">Skip to content</a>
+<header class="header"><div class="nav-shell">
+  <a href="index.html" class="brand" aria-label="BeBetter home"><img class="brand-icon" src="assets/bebetter-mark.png" alt="" width="34" height="34">BeBetter</a>
+  <nav aria-label="Main navigation">
+    <a href="individual.html" aria-current="page">For myself</a> <a href="corporate.html">For my team</a>
+    <a href="mailto:info@bebetter.run" class="nav-contact">Contact ↗</a>
+  </nav>
+</div></header>
 
-    <main>
+    <main id="main">
         <section class="hero">
-            <h1 data-aos="fade-down">No shortcuts, just results.</h1>
-            <p data-aos="fade-up" data-aos-delay="200">We’re here to guide you to live a better life — physically, mentally, and emotionally. Become the best version of yourself, one day at a time.</p>
-            <a href="#contact" class="cta-button" data-aos="fade-up" data-aos-delay="400">Begin Your Journey</a>
+          <img class="hero-image" src="assets/training.jpg" alt="" fetchpriority="high">
+          <div class="hero-inner"><p class="eyebrow">Personal coaching & fitness</p>
+            <h1>No shortcuts, just results.</h1>
+            <p>We’re here to guide you to live a better life — physically, mentally, and emotionally. Become the best version of yourself, one day at a time.</p>
+            <a href="#contact" class="cta-button">Begin Your Journey</a>
+        </div>
         </section>
 
         <section id="what-you-get" class="section section-light">
-            <div class="container">
-                <h2 data-aos="fade-up">Transform your body, mind, and habits.</h2>
-                <div class="grid-3">
-                    <div class="card" data-aos="fade-up" data-aos-delay="100">
+            <div class="container" data-reveal>
+                <h2>Transform your body, mind, and habits.</h2>
+                <div class="card-grid">
+                    <div class="card">
                         <div class="icon"><i class="fas fa-dumbbell"></i></div>
                         <h3>Physical Wellness</h3>
                         <p>Customized fitness and nutrition plans to build a resilient body that supports your lifestyle.</p>
                     </div>
-                    <div class="card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card">
                         <div class="icon"><i class="fas fa-brain"></i></div>
                         <h3>Mental Clarity</h3>
                         <p>Mindset coaching to overcome self-doubt, procrastination, and emotional roadblocks.</p>
                     </div>
-                    <div class="card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card">
                         <div class="icon"><i class="fas fa-sync-alt"></i></div>
                         <h3>Sustainable Habits</h3>
                         <p>Build powerful, positive habits in fitness, food, and sleep that last a lifetime.</p>
@@ -178,53 +53,53 @@
         </section>
 
         <section id="programs" class="section">
-            <div class="container">
-                <h2 data-aos="fade-up">Programs to Choose From</h2>
-                <div class="program-list">
-                    
-                    <div class="program-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="container" data-reveal>
+                <h2>Programs to Choose From</h2>
+                <div class="program-grid">
+
+                    <div class="program-card">
                         <div class="icon"><i class="fas fa-user"></i></div>
                         <div class="content">
                             <h3>1-on-1 Coaching</h3>
                             <p>Personalized fitness and nutrition guidance from certified BeBetter trainers.</p>
                         </div>
                         <div class="cta">
-                            <a href="https://forms.gle/gQYqSj5a19dAcwJB6" target="_blank" class="cta-button">Book a Free Assessment</a>
+                            <a href="https://forms.gle/gQYqSj5a19dAcwJB6" target="_blank" rel="noopener" class="cta-button">Book a Free Assessment</a>
                         </div>
                     </div>
 
-                    <div class="program-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="program-card">
                         <div class="icon"><i class="fas fa-users"></i></div>
                         <div class="content">
                             <h3>28 Easy Challenge</h3>
                             <p>4-week habit-building challenge with accountability, prizes, and fun tasks.</p>
                         </div>
                         <div class="cta cta-group">
-                            <a href="https://youtube.com/shorts/7AhYheUgTRw" target="_blank" class="cta-button">Know More</a>
-                            <a href="https://rzp.io/rzp/28EasyOp" target="_blank" class="cta-button">Join the Challenge</a>
+                            <a href="https://youtube.com/shorts/7AhYheUgTRw" target="_blank" rel="noopener" class="cta-button">Know More</a>
+                            <a href="https://rzp.io/rzp/28EasyOp" target="_blank" rel="noopener" class="cta-button">Join the Challenge</a>
                         </div>
                     </div>
 
-                    <div class="program-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="program-card">
                         <div class="icon"><i class="fas fa-chart-line"></i></div>
                         <div class="content">
                             <h3>84-Day Transformation</h3>
                             <p>Structured program to improve body composition, strength, and mindset.</p>
                         </div>
                         <div class="cta cta-group">
-                            <a href="https://youtube.com/shorts/7AhYheUgTRw" target="_blank" class="cta-button">Know More</a>
-                            <a href="https://rzp.io/rzp/nynm84" target="_blank" class="cta-button">Join the Challenge</a>
+                            <a href="https://youtube.com/shorts/7AhYheUgTRw" target="_blank" rel="noopener" class="cta-button">Know More</a>
+                            <a href="https://rzp.io/rzp/nynm84" target="_blank" rel="noopener" class="cta-button">Join the Challenge</a>
                         </div>
                     </div>
 
-                    <div class="program-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="program-card">
                         <div class="icon"><i class="fas fa-video"></i></div>
                         <div class="content">
                             <h3>Online Classes</h3>
                             <p>Join our live group sessions for flexibility and community motivation.</p>
                         </div>
                         <div class="cta">
-                            <a href="https://forms.gle/gQYqSj5a19dAcwJB6" target="_blank" class="cta-button">View Schedule</a>
+                            <a href="https://forms.gle/gQYqSj5a19dAcwJB6" target="_blank" rel="noopener" class="cta-button">View Schedule</a>
                         </div>
                     </div>
                 </div>
@@ -232,7 +107,7 @@
         </section>
 
         <section id="testimonial" class="section testimonial-section">
-            <div class="container" data-aos="fade-up">
+            <div class="container" data-reveal>
                 <h2>Words From Our Community</h2>
                 <div class="testimonial-grid">
                     <div class="testimonial">
@@ -248,20 +123,21 @@
         </section>
 
         <section id="contact" class="section">
-             <div class="container">
-                <h2 data-aos="fade-up">Ready to Be Better?</h2>
-                <p data-aos="fade-up" data-aos-delay="100">Take the first step towards becoming your strongest, happiest self.</p>
-                <a href="mailto:info@bebetter.run" class="cta-button" data-aos="fade-up" data-aos-delay="200">Book a Free Discovery Call</a>
+             <div class="container" data-reveal>
+                <h2>Ready to Be Better?</h2>
+                <p>Take the first step towards becoming your strongest, happiest self.</p>
+                <a href="mailto:info@bebetter.run" class="cta-button">Book a Free Discovery Call</a>
             </div>
         </section>
     </main>
 
-    <footer class="footer">
-        <p>&copy; 2025 bebetter.run - All Rights Reserved. | <a href="Privacy policy for bebetter.run.txt">Privacy Policy</a></p>
-    </footer>
+    <footer class="footer"><div class="container">
+  <span>© BeBetter</span>
+  <a href="Privacy%20policy%20for%20bebetter.run.txt">Privacy policy</a>
+</div></footer>
 
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>AOS.init({ duration: 800, once: true, easing: 'ease-in-out' });</script>
+
+
 </body>
 </html>
 
