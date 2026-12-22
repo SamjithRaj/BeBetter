@@ -86,7 +86,7 @@ h1 em { color: var(--yellow); font-style: normal; }
 .hero-copy,.hero-inner > p:not(.eyebrow) { max-width: 38rem; font-size: clamp(1rem, 2.2vw, 1.24rem); color: #f3f5ee; }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 .cta-button { display: inline-flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .9rem 1.3rem; margin-top: 1.2rem; color: var(--ink); background: var(--yellow); border: 1px solid var(--yellow); border-radius: 4rem; font-size: .9rem; font-weight: 700; text-decoration: none; transition: background .2s, transform .2s; }
-.cta-button:hover { transform: translateY(-3px); background: white; }
+.cta-button:hover { background: white; }
 .secondary { color: white; background: #142031aa; border-color: #ffffff80; }
 .secondary:hover { color: var(--ink); }
 .section { padding-block: clamp(3.5rem, 8vw, 7rem); }
@@ -101,7 +101,7 @@ h1 em { color: var(--yellow); font-style: normal; }
 .path-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 .path,.card,.offering-card,.program-card,.story-card,.timeline-item,.testimonial { padding: clamp(1.25rem, 3vw, 2rem); background: white; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
 .path { display: block; text-decoration: none; transition: background .25s, transform .25s; }
-.path:hover { background: var(--yellow); transform: translateY(-4px); }
+.path:hover { background: var(--yellow); }
 .path span { float: right; font-size: 1.5rem; }
 .path h3,.card h3,.offering-card h3,.program-card h3 { margin-bottom: .75rem; }
 .path p,.card p,.offering-card p,.program-card p { color: var(--muted); }
@@ -178,7 +178,7 @@ h1 em { color: var(--yellow); font-style: normal; }
 .coaching { background: #f5f5f2; }
 .training-photo { width: 100%; aspect-ratio: 1.8; object-fit: cover; filter: grayscale(1); }
 .program-menu a { display: block; position: relative; border-top: 1px solid #bac0c3; padding: 1.35rem 2rem 1.35rem 0; text-decoration: none; }
-.program-menu a::after { content: "â†—"; position: absolute; right: 0; top: 1.2rem; color: #2071b8; font-size: 1.45rem; }
+.program-menu a::after { content: "\2197"; position: absolute; right: 0; top: 1.2rem; color: #2071b8; font-size: 1.45rem; }
 .program-menu a:hover h3 { color: #2071b8; }
 .program-menu p { margin-top: .45rem; }
 .teams { background: var(--yellow); }
@@ -196,4 +196,12 @@ h1 em { color: var(--yellow); font-style: normal; }
   .home-hero .hero-image { position: static; width: 100%; height: clamp(210px,43vw,320px); clip-path: polygon(0 15%,100% 0,100% 100%,0 100%); z-index: auto; }
   .feature-grid { grid-template-columns: 1fr; }
   .result { border-left: 0; border-top: 1px solid #a27410; padding: 1.75rem 0 0; }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :where(a[href]) { display: inline-block; }
+  a[href] {
+    transition: translate .24s cubic-bezier(.22, 1.5, .42, 1), background-color .2s, color .2s;
+  }
+  a[href]:hover { translate: 0 -3px; }
 }
